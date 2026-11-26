@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[
+  ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=.12},
+  BoldItalicFont={Noto Serif CJK SC Bold},BoldItalicFeatures={FakeSlant=.12}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=.25em,topsep=.4em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.25em}
+\linespread{1.14}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\title{\textbf{二维超临界渗流簇上自避行走的普通连接常数极限}\\[.5em]
+\large Grimmett Question 2.3 的证明稿}
+\author{研究文稿}
+\date{2026年11月25日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+固定 $p>1/2$，在 $\mathbb Z^2$ 上进行独立边渗流。本文证明：几乎处处，
+无限开放簇中每个顶点出发的 $n$ 步开放自避行走数的 $n$ 次方根存在普通极限，
+并且该极限是只依赖于 $p$ 的确定常数。
+核心几何结论是一个同根、精确控制修改支撑的稀疏缺陷修复定理：
+含 $k$ 条闭边的 $n$ 步格子自避行走，可以在原始闭边周围半径
+$O_p(\log^2 n)$ 的方盒中改成开放自避行走；长度损失和原像对数均为
+$O_p(k\log^4 n)$。
+证明将局部平面图的圆盘不可必经性、环带梳理、三个互不相交的开放环带以及端点重接结合。
+随后用凸集中构造软模型的、对温度一致的有限尺度界，
+沿 $\beta_n=\log^7(n+e)$ 缓慢冷却。修复给出的短长度窗口经后移和前缀计数，
+转成每个长度的下界，从而确实消除已有 $\limsup$ 与所需 $\liminf$ 之间的缺口。
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{问题、结论与证明责任}
+\label{sec:main}
+
+用 $\mathbb P_p$ 表示 $\mathbb Z^2$ 上参数为 $p$ 的独立边渗流测度；
+边开放记为 $\omega_e=1$。固定 $p\in(1/2,1)$。
+几乎处处存在唯一无限开放簇，记为 $I$。
+若 $v\in I$，以 $\sigma_n(v)$ 记从 $v$ 出发、恰好走 $n$ 条开放边的自避行走数。
+自避意味着顶点互不重复。计数针对固定环境，未对环境取平均。
+文中 $O_p$ 的下标只表示隐常数可依赖于固定的渗流参数 $p$，不是概率阶记号。
+
+\begin{theorem}[普通 quenched 极限]
+\label{thm:main}
+对每个固定 $p\in(1/2,1)$，存在确定常数 $\mu(p)\in[1,3]$，
+使得在一个 $\mathbb P_p$ 概率为一的事件上，同时对所有 $v\in I$，
+\[
+ \lim_{n\to\infty}\frac{1}{n}\log\sigma_n(v)=\log\mu(p),
+ \qquad
+ \lim_{n\to\infty}\sigma_n(v)^{1/n}=\mu(p).
+\]
+因此同一无限簇中任意两个起点的普通极限相等。
+当 $p=1$ 时，同一结论是确定格子上连接常数的经典存在性。
+\end{theorem}
+
+这里的概率一事件可以依赖于固定参数 $p$；本定理不声称对不可数多个 $p$ 使用同一个事件。
+有限簇顶点不在硬约束结论的范围内。
+
+\subsection{与已有结果的关系}
+
+Grimmett 在 \cite[Question 2.3]{Grimmett} 中提出上述问题。
+Lacoin 已证明，以 $\limsup$ 定义的增长率几乎处处是与起点无关的确定常数
+\cite[Proposition 1.1]{Lacoin}，并在 Remark 1.2 中留下普通极限存在的猜想。
+同一论文证明，二维且 $p<1$ 时该常数严格小于
+$p\mu(\mathbb Z^2)$。本文不作 annealed 常数的等同。
+
+本次研究开始时核查了此后材料；截至 2026 年11月25日，未检索到普通硬约束极限的后续证明。
+2026 年8月31日 UFRJ 的相关报告摘要仍把 Bernoulli 超临界簇的情形描述为进行中的工作
+\cite{Kimura}。这只是检索到的文献状态，不是关于所有未发表研究的断言。
+下面给出本稿的完整论证，而不把未找到后续证明本身当作数学输入。
+
+图论部分受到 Bentert--Cavallaro--Wiederrecht 的局部嵌套与梳理方法
+\cite{BCW} 的启发。这里需要并证明的是一个允许任意非平面外部图的局部版本。
+不调用该文依赖全局参数的主定理。圆盘正规化使用已发表的
+Adler 等人的凸连接族引理 \cite[Lemma 3]{Adler}；环带跨界配对在本稿中直接证明。
+唯一另行调用的平面图结构结果是同文的嵌套圆圈提取引理
+\cite[Lemma 1]{Adler}，其准确形式在使用处列出。
+
+\subsection{真正新增的几何接口}
+
+记
+\[
+ B(x,R)=\{y\in\mathbb Z^2:\|y-x\|_\infty\leq R\},\qquad
+ E_{\rm in}(B)=\{xy:\ x,y\in B,\ |x-y|_1=1\}.
+\]
+讨论平面拓扑或包围关系时，同一个 $B(x,R)$ 也表示对应的闭几何方盒
+$x+[-R,R]^2$；讨论边数时始终使用其格点集合与 $E_{\rm in}$。
+对格子边 $e$，固定选取它的字典序较小端点 $x_e$ 作为锚点。
+若 $\gamma$ 是一条格子行走，$E(\gamma)$ 表示它的无向边集合，
+$K(\gamma)=\{e\in E(\gamma):\omega_e=0\}$ 表示原始闭边集合。
+
+\begin{theorem}[稀疏缺陷的同根修复]
+\label{thm:repair}
+对每个固定 $p>1/2$，存在确定常数 $A_p,C_p<\infty$，
+使得几乎处处，对所有充分大的整数 $n$，同时对每个
+$v\in B(0,n)\cap I$ 和每条从 $v$ 出发的 $n$ 步格子自避行走 $\gamma$，
+存在同根开放自避行走 $\Phi_n(\gamma)$，满足以下性质。
+令 $k=|K(\gamma)|$、$R_n=\lceil A_p\log^2(n+2)\rceil$，并定义可编辑\emph{边集合}
+\[
+ U_n(K)=\bigcup_{e\in K}E_{\rm in}\bigl(B(x_e,R_n)\bigr).
+\]
+则
+\begin{align}
+ E(\gamma)\triangle E(\Phi_n(\gamma))&\subseteq U_n(K(\gamma)),
+ \label{eq:repair-support}\\
+ \bigl||\Phi_n(\gamma)|-n\bigr|&\leq C_pk\log^4(n+2).
+ \label{eq:repair-size}
+\end{align}
+对固定的 $n,v,k$ 和固定输出 $\eta$，可选取这些映射使其原像数满足
+\begin{align}
+ \#\{\gamma:\ |\gamma|=n,\ \gamma(0)=v,\ |K(\gamma)|=k,\
+                      \Phi_n(\gamma)=\eta\}
+ &\leq \binom{Cn^2}{k}\,2^{C_pk\log^4(n+2)}
+ \notag\\
+ &\leq \exp\{C'_p k\log^4(n+2)\}.
+ \label{eq:repair-preimage}
+\end{align}
+$k=0$ 时映射取恒等映射。零步开放行走在几何修复中允许作为输出。
+\end{theorem}
+
+式 \eqref{eq:repair-support} 控制了被删去的输入边，也控制了新增边；
+这使原像编码成立。只估计绕行所增加的长度不足以得到
+\eqref{eq:repair-preimage}，因为一般的消环操作可能删去很长的外部游程。
+同根要求也不能由已有的 $\limsup$ 起点无关性替代。
+
+证明分成四个彼此明确的部分。
+先证明有限图中，深度超过 $O(\log N)$ 的空白圆盘不可能强迫一个内部顶点；
+再据此把空白环带中的一条指定循环梳理为至多两条纵向轨道。
+超临界渗流提供三个闭域互不相交的开放环带，以避开当前行走的两个端点。
+最后，软模型中的有限尺度界与上述修复一起，把每个短窗口的大系数转成每个长度的大系数。
+
+\input{disk.tex}
+\input{annular.tex}
+\input{percolation.tex}
+\input{analytic.tex}
+
+\section{适用范围与关键排除项}
+
+本稿的随机输入仅用于二维超临界独立边渗流中的一致开放环带供应；
+有限图的修复和软模型推导分别是确定性的图论论证与乘积环境的集中论证。
+二维平面性实际用于圆盘分离、环带配对、局部树宽和对偶衰减产生的交叉构造。
+因此本稿不自动给出高维结论。
+
+长度窗口的存在也不是最终结论。证明最后明确选取
+$n=N+\lceil N/\log(N+e)\rceil$，把修复后可能出现的所有长度放在 $N$ 之后，
+再用长行走的唯一前缀把下界传回 $N$。
+这一步使用每一个窗口，而非挑选一条稀疏子序列。
+
+下列看似接近的替代论证均未被使用：任意自避行走可延长；
+有限条边的修改保持 $\liminf$；任意开放根连接加消环保持外部边；
+对所有格点取上确界得到典型 quenched 增长率；
+或把固定温度极限直接与零温极限交换。
+这些陈述均不能替代本稿中的精确支撑修复、均匀有限尺度界及后移窗口步骤。
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\bibitem{Grimmett}
+Geoffrey R. Grimmett.
+\emph{Selected problems in probability theory}.
+arXiv:2205.07318 (2022), Question 2.3.
+\url{https://arxiv.org/abs/2205.07318}.
+
+\bibitem{Lacoin}
+Hubert Lacoin.
+Non-coincidence of quenched and annealed connective constants on the supercritical planar percolation cluster.
+\emph{Probability Theory and Related Fields} \textbf{159} (2014), 777--808.
+arXiv:1203.6051.
+\url{https://arxiv.org/abs/1203.6051}.
+
+\bibitem{JS}
+William B. Johnson and Gideon Schechtman.
+\emph{Remarks on Talagrand's deviation inequality for Rademacher functions}.
+arXiv:math/9201208, Corollary 4.
+\url{https://arxiv.org/abs/math/9201208}.
+
+\bibitem{Adler}
+Isolde Adler, Stavros G. Kolliopoulos, Philipp Klaus Krause,
+Daniel Lokshtanov, Saket Saurabh and Dimitrios M. Thilikos.
+Irrelevant vertices for the planar disjoint paths problem.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{122} (2017), 815--843.
+arXiv:1310.2378v4, Lemmas 1 and 3.
+\url{https://arxiv.org/abs/1310.2378}.
+
+\bibitem{BCW}
+Matthias Bentert, Dario Cavallaro and Sebastian Wiederrecht.
+\emph{A Dichotomy for Terminal Cyclability}.
+arXiv:2611.06234v1 (4 November 2026).
+\url{https://arxiv.org/abs/2611.06234}.
+
+\bibitem{CGKTW}
+Dario Cavallaro et al.
+\emph{Optimal Bounds for the $k$-Disjoint Paths Problem}.
+arXiv:2605.14902v1 (2026).
+\url{https://arxiv.org/abs/2605.14902}.
+
+\bibitem{DCT}
+Hugo Duminil-Copin and Vincent Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation on $\mathbb Z^d$.
+\emph{L'Enseignement Mathématique} \textbf{62} (2016), 199--206.
+arXiv:1502.03051.
+\url{https://arxiv.org/abs/1502.03051}.
+
+\bibitem{GrimmettBook}
+Geoffrey R. Grimmett.
+\emph{Probability on Graphs: Random Processes on Graphs and Lattices}.
+Author's online text, Chapter 5.
+\url{https://www.statslab.cam.ac.uk/~grg1000/books/USpgs.pdf}.
+
+\bibitem{Kimura}
+UFRJ, Programa de Pós-Graduação em Estatística.
+\emph{Seminários de Probabilidade, segundo semestre de 2026}.
+Bruno Fukushima-Kimura, 31 August 2026, seminar abstract.
+Accessed 25 November 2026.
+\url{https://ppge.im.ufrj.br/seminarios-de-probabilidade-segundo-semestre-de-2026/}.
+\end{thebibliography}
+\end{document}
