@@ -1,0 +1,3 @@
+'Q23.RepairPercolation.Harris.audit_exact_original_three_exterior_finite_surgery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

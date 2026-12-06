@@ -1,0 +1,4 @@
+q23_build/src/RepairCombingFrameContractTerminals.lean:26:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Q23.Repair.CombingSwitch.frame_terminal_image' depends on axioms: [propext, Classical.choice, Quot.sound]

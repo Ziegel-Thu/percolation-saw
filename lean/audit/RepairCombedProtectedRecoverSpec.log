@@ -1,0 +1,1 @@
+'Q23.Repair.ProtectedCycleEncoding.recover_of_stages' depends on axioms: [propext, Classical.choice, Quot.sound]

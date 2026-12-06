@@ -1,0 +1,11 @@
+Original same-name target declaration head SHA256 14f76d62fee42ba89ab6f490bbd65337ccbf56baafab9a8e96266eb419f07242
+CombedDiskData byte-for-byte definition SHA256 01fe43b72a56fca0238466cfd03f14f749d9d9f7574eb2b6876d0d25b768adcc
+
+theorem combedDiskData_of_combing (hcombing : LocalAnnulusCombing)
+    (ω : Environment) (A : ℝ) (n : ℕ)
+    (hsize : 3 ≤ n ^ 3 ∧ 2 * n + (2 * n + 1) * boxBudgetSize A n + 2 ≤ n ^ 3)
+    (hbands : ∀ x : Vertex, x ∈ box (0, 0) (2 * (n : ℝ)) → ThreeBandsAt ω A n x)
+    (v : Vertex) (hv : v ∈ box (0, 0) (n : ℝ)) (γ : SAW v n) (P : RepairWalk v)
+    (hlen : P.1 ≤ n + (defectEdges ω γ).card * boxBudgetSize A n)
+    (hsub : defectEdges ω P.2 ⊆ defectEdges ω γ) (e : Edge) (he : e ∈ defectEdges ω P.2) :
+    CombedDiskData ω A n v P e := by

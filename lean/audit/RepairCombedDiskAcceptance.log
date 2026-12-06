@@ -1,0 +1,3 @@
+'Q23.Repair.combed_disk_application_acceptance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.actual_combed_central_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.combed_disk_application_of_protected' depends on axioms: [propext, Classical.choice, Quot.sound]

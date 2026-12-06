@@ -1,0 +1,4 @@
+'Q23.RepairPercolation.Harris.audit_exact_original_trifurcation_count_boundary_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q23.RepairPercolation.Harris.count_top_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

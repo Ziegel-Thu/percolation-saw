@@ -1,0 +1,2 @@
+'Q23.Repair.CombingSwitch.frame_labelled_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.frame_grid_image' depends on axioms: [propext, Classical.choice, Quot.sound]

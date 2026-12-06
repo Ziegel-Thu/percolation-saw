@@ -1,0 +1,2 @@
+src/ProjMain.lean was extracted independently from the 2026-12-01 Q23 handoff zip; cmp returned 0 against the release source.
+b5ac1f9413e70beda917774588e009f5db162494d9752be66f4e0049033f4554  q23_build/src/ProjMain.lean

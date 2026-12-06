@@ -1,0 +1,39 @@
+Accepted transitive axioms for Q23.quenched_connective_constant: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.mainStatement: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.ReleaseAcceptance.original_theorem_1_1: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.RepairPercolation.Harris.three_exterior_finite_surgery: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.RepairPercolation.Harris.trifurcation_count_boundary_bound: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.RepairPercolation.dual_obstruction_of_finite_cover: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.Repair.CombingSwitch.annular_switch_frame: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.CombingSwitch.contract_frame: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.combedDiskData_of_combing: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.RepairPercolation.Harris.not_finite_alternating_crossing: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.RepairPercolation.square_half_no_infinite: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.normalization_same_class_parallel_eq: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.CombingSwitch.annular_switch_vertical_traces: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.Repair.CombingSwitch.annular_switch_exterior_trace: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.Repair.dry_well_ordinary_side_nonempty: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.dry_well_ordinary_sides_laminar: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.dry_well_side_level_strict: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.local_failure_bounds_of_dual_decay: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.local_zero_cost_reduction: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.convex_linkage: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.seven_layer_three_branches_of_rerouting: [propext,
+ Classical.choice,
+ Quot.sound]
+Accepted transitive axioms for Q23.Repair.uniform_supply_of_commonLocalGood: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.dry_well_preparation_of_convex: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.annular_straighten_positive_rivers: [propext, Classical.choice, Quot.sound]
+Accepted transitive axioms for Q23.Repair.annular_bounded_river_cut_of_disk: [propext, Classical.choice, Quot.sound]

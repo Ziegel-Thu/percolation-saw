@@ -1,0 +1,3 @@
+'Q23.Repair.CombedProtectedGraph.localAnnulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombedProtectedGraph.localAnnulus_edge_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombedProtectedGraph.undrawn_label_misses_open' depends on axioms: [propext, Classical.choice, Quot.sound]

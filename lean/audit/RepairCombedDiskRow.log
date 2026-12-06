@@ -1,0 +1,5 @@
+'Q23.Repair.PhysicalBand.endpointCircle_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.combed_row_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.combed_row_exact_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.combed_central_circle_of_indexed_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.PhysicalBand.row_step_in_trim' depends on axioms: [propext, Classical.choice, Quot.sound]

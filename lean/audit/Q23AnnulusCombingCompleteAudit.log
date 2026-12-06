@@ -1,0 +1,4 @@
+'Q23.Repair.CombingSwitch.annular_switch_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.contract_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.local_annulus_combing_of_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.audit_actual_annulus_combing_original_interface' depends on axioms: [propext, Classical.choice, Quot.sound]

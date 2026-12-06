@@ -1,0 +1,2 @@
+'Q23.Repair.ProtectedCycleEncoding.cut_to_saw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.ProtectedCycleEncoding.recover' depends on axioms: [propext, Classical.choice, Quot.sound]

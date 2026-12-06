@@ -1,0 +1,2 @@
+'Q23.quenched_connective_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.mainStatement' depends on axioms: [propext, Classical.choice, Quot.sound]

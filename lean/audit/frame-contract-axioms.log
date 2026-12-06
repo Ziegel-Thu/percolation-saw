@@ -1,0 +1,12 @@
+q23_build/logs/RepairCombingFrameContractAudit.log:'Q23.Repair.CombingSwitch.original_frame_contract_acceptance' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractGrid.log:'Q23.Repair.CombingSwitch.frame_grid_image_of_labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractGridProject.log:'Q23.Repair.CombingSwitch.frame_labelled_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractGridProject.log:'Q23.Repair.CombingSwitch.frame_grid_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractQuotient.log:'Q23.Repair.CombingSwitch.frame_physical_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractRuns.log:'Q23.Repair.CombingSwitch.frame_contact_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractSpec.log:'Q23.Repair.CombingSwitch.contract_frame_of_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingFrameContractTerminals.log:'Q23.Repair.CombingSwitch.frame_terminal_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingSwitchContract.log:'Q23.Repair.CombingSwitch.contract_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingSwitchContract.log:'Q23.Repair.CombingSwitch.edgeTrace_eq_graphImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingSwitchContract.log:'Q23.Repair.CombingSwitch.ContractedFrame.toNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombingSwitchContract.log:'Q23.Repair.CombingSwitch.annular_switch_normalize_from_frame' depends on axioms: [propext,

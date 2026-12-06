@@ -1,0 +1,9 @@
+q23_build/src/RepairCombedProtectedRecoverInitial.lean:259:37: warning: This simp argument is unused:
+  show 0 ≠ 2 * P.1 + 1 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [show 0 ≠ 2̵*̵P̵.̵1̵2̲ ̲*̲ ̲P̲.̲1̲ by o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵0̵ ̵≠̵ ̵2̵*̵P̵.̵1̵+̵1̵ ̵b̵y̵ ̵omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Q23.Repair.ProtectedBuild.initial_cycle_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.ProtectedBuild.initial_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

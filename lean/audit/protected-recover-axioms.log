@@ -1,0 +1,8 @@
+q23_build/logs/RepairCombedProtectedRecoverSpec.log:'Q23.Repair.ProtectedCycleEncoding.recover_of_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverCut.log:'Q23.Repair.protected_cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverQuotient.log:'Q23.Repair.ProtectedCycleEncoding.paid_used' depends on axioms: [propext, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverQuotient.log:'Q23.Repair.ProtectedCycleEncoding.contract_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverSAW.log:'Q23.Repair.ProtectedCycleEncoding.cut_to_saw' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverSAW.log:'Q23.Repair.ProtectedCycleEncoding.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverInitial.log:'Q23.Repair.ProtectedBuild.initial_cycle_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+q23_build/logs/RepairCombedProtectedRecoverInitial.log:'Q23.Repair.ProtectedBuild.initial_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

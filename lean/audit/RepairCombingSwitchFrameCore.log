@@ -1,0 +1,3 @@
+'_private.RepairCombingSwitchFrameCore.0.Q23.Repair.CombingSwitch.trace_exterior_from_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

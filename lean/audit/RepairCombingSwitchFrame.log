@@ -1,0 +1,7 @@
+'Q23.Repair.CombingSwitch.annular_switch_exterior_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.Frame.contact_avoids_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.Frame.contact_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.Frame.horizontal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.Frame.terminals_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.annular_switch_vertical_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.CombingSwitch.annular_switch_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

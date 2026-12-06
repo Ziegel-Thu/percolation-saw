@@ -1,0 +1,5 @@
+q23_build/src/RepairCombingFrameContractGrid.lean:199:31: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+q23_build/src/RepairCombingFrameContractGrid.lean:199:41: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+q23_build/src/RepairCombingFrameContractGrid.lean:221:31: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+q23_build/src/RepairCombingFrameContractGrid.lean:221:41: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+'Q23.Repair.CombingSwitch.frame_grid_image_of_labelled' depends on axioms: [propext, Classical.choice, Quot.sound]

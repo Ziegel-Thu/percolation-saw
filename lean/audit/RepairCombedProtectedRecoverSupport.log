@@ -1,0 +1,40 @@
+q23_build/src/RepairCombedProtectedRecoverSupport.lean:50:4: error: Tactic `assumption` failed
+
+case left
+G : FiniteMultigraph
+v u : Vertex
+D : ProtectedCycleEncoding G v u
+ω : Environment
+P : RepairWalk v
+I : Set Edge
+oldMark : ∀ e ∈ walkEdges P.snd, e ∉ I → ∃ x, ∃ (hx : x ∉ D.physical), D.label (D.paid x hx) = some e
+labels : ∀ (f : G.Edge) (e : Edge), D.label f = some e → e ∈ walkEdges P.snd ∨ e ∈ I ∧ ω e = true
+C : GraphCycle G
+hC : TerminalCycle G D.terminals C
+R : D.Recovered C
+ext : ↑(walkEdges R.walk.snd) \ I = ↑(walkEdges P.snd) \ I
+e : Edge
+he : e ∈ repairWalkDiff P.snd R.walk
+hn : e ∉ I
+⊢ False
+q23_build/src/RepairCombedProtectedRecoverSupport.lean:44:52: error: unsolved goals
+case right
+G : FiniteMultigraph
+v u : Vertex
+D : ProtectedCycleEncoding G v u
+ω : Environment
+P : RepairWalk v
+I : Set Edge
+oldMark : ∀ e ∈ walkEdges P.snd, e ∉ I → ∃ x, ∃ (hx : x ∉ D.physical), D.label (D.paid x hx) = some e
+labels : ∀ (f : G.Edge) (e : Edge), D.label f = some e → e ∈ walkEdges P.snd ∨ e ∈ I ∧ ω e = true
+C : GraphCycle G
+hC : TerminalCycle G D.terminals C
+R : D.Recovered C
+ext : ↑(walkEdges R.walk.snd) \ I = ↑(walkEdges P.snd) \ I
+⊢ defectEdges ω R.walk.snd ⊆ defectEdges ω P.snd
+q23_build/src/RepairCombedProtectedRecoverSupport.lean:50:68: error: unexpected token 'at'; expected command
+'Q23.Repair.ProtectedCycleEncoding.protected_exterior_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.ProtectedCycleEncoding.recovered_edit_support' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

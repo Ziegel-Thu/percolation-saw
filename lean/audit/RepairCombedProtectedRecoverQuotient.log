@@ -1,0 +1,2 @@
+'Q23.Repair.ProtectedCycleEncoding.paid_used' depends on axioms: [propext, Quot.sound]
+'Q23.Repair.ProtectedCycleEncoding.contract_paid' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Q23.Repair.combed_transfer_native_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q23.Repair.combed_one_rail_of_native' depends on axioms: [propext, Classical.choice, Quot.sound]

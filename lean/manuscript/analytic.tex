@@ -1,0 +1,449 @@
+\section{软约束配分函数及其冷却极限}
+\label{sec:soft-model}
+
+本节的环境期望始终在未条件化的独立边渗流概率空间上计算。
+特别地，不把环境条件化为某个指定顶点属于无限簇；这样可以直接使用平移不变性和乘积测度的凸集中不等式。
+固定 $p>1/2$，令 $\omega_e\in\{0,1\}$ 为边 $e$ 的开放指示变量，并记
+$X_e=1-\omega_e$。
+记 $\mathcal S_n(v)$ 为整个格子 $\mathbb Z^2$ 上从 $v$ 出发的所有 $n$ 步自避行走的集合。
+对 $\beta>0$ 定义
+\begin{align}
+ Z_n^\beta(v)
+ &=\sum_{\gamma\in\mathcal S_n(v)}
+       \exp\left\{-\beta\sum_{e\in E(\gamma)}X_e\right\},
+       \label{eq:an-soft-Z}\\
+ f_n^\beta(v)&=\log Z_n^\beta(v),
+ &a_n(\beta)&=\mathbb E_p f_n^\beta(0).
+ \label{eq:an-soft-a}
+\end{align}
+同时约定 $Z_0^\beta(v)=1$ 及 $f_0^\beta(v)=a_0(\beta)=0$。
+软配分函数在每个格点都有定义；硬约束计数 $\sigma_n(v)$ 的最终下界则只对 $v\in I$ 使用。
+
+\subsection{与体积无关的凸集中估计}
+
+\begin{lemma}[软对数计数的集中]
+\label{lem:an-concentration}
+对任意 $n\geq1$、$\beta>0$、$v\in\mathbb Z^2$ 和 $t>0$，有
+\begin{equation}
+ \mathbb P_p\left(
+   \left|f_n^\beta(v)-a_n(\beta)\right|>t\right)
+ \leq 8\exp\left\{-\frac{t^2}{32\beta^2 n}\right\}.
+ \label{eq:an-concentration}
+\end{equation}
+常数对 $\beta,n,v,p$ 一致。
+\end{lemma}
+
+\begin{proof}
+$f_n^\beta(v)$ 只依赖 $v$ 周围半径 $n$ 内的有限多个边变量。
+将这些变量从 $\{0,1\}$ 扩张到 $[0,1]$，仍用
+\eqref{eq:an-soft-Z} 定义同一个函数。
+这是有限多个仿射函数的指数和的对数，因而是凸的可微函数。
+若 $\pi_e$ 表示相应 Gibbs 分布下行走使用边 $e$ 的概率，则
+\begin{equation}
+ \frac{\partial f_n^\beta}{\partial X_e}=-\beta\pi_e,
+ \qquad 0\leq\pi_e\leq1,
+ \qquad \sum_e\pi_e=n.
+ \label{eq:an-gradient}
+\end{equation}
+最后一个等式使用了每条 $n$ 步自避行走恰好使用 $n$ 条不同的边。
+故在整个实立方体上，
+\begin{equation}
+ \left\|\nabla f_n^\beta\right\|_2^2
+ =\beta^2\sum_e\pi_e^2
+ \leq\beta^2 n.
+ \label{eq:an-lipschitz}
+\end{equation}
+其欧氏 Lipschitz 常数至多为 $\beta\sqrt n$，并不含环境变量个数的额外因子。
+
+Johnson--Schechtman 的凸集中不等式
+\cite[Corollary 4, equation (9)]{JS}
+适用于直径至多为 $1$ 的各坐标空间上的任意乘积概率分布，因而包括这里的偏置 Bernoulli 边变量。
+其均值中心版本可取常数 $K=8$、$\delta=1/32$。
+将 \eqref{eq:an-lipschitz} 代入，即得 \eqref{eq:an-concentration}。
+平移不变性给出 $\mathbb E_p f_n^\beta(v)=a_n(\beta)$。
+\end{proof}
+
+\subsection{端点最大值与近似次可加性}
+
+\begin{lemma}[近似次可加性]
+\label{lem:an-near-subadditivity}
+存在绝对常数 $C_0<\infty$，使对任意 $n,m\geq1$ 及 $\beta>0$，
+\begin{equation}
+ a_{n+m}(\beta)
+ \leq a_n(\beta)+a_m(\beta)
+   +C_0\beta\sqrt{\min(n,m)\log(n+m+2)}.
+ \label{eq:an-near-subadditivity}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在每个固定环境中，将 $n+m$ 步行走在第 $n$ 步切开。
+后半段原本必须避开前半段的已访问顶点；去掉这个限制只会增加计数。
+因此
+\begin{equation}
+ Z_{n+m}^\beta(v)
+ \leq Z_n^\beta(v)
+      \max_{x:\,\|x-v\|_1\leq n} Z_m^\beta(x).
+ \label{eq:an-split}
+\end{equation}
+这里没有断言被选中的端点与其邻近环境独立。
+
+设 $Y_1,\ldots,Y_K$ 为均值均等于 $a_m(\beta)$ 的随机变量，且各自满足
+\eqref{eq:an-concentration} 的上尾界。
+并合界及尾积分给出
+\begin{align}
+ \mathbb E\left(\max_{i\leq K}Y_i-a_m(\beta)\right)_+
+ &\leq\int_0^\infty
+       \min\left\{1,8K\exp\left(-\frac{t^2}{32\beta^2m}\right)\right\}\,dt
+       \notag\\
+ &\leq C\beta\sqrt{m\log(K+1)}.
+ \label{eq:an-maximum}
+\end{align}
+例如在 $t=\beta\sqrt{32m\log(8K)}$ 处分开积分即可。
+这一估计不要求 $Y_i$ 彼此独立。
+对 \eqref{eq:an-split} 取对数及期望，并用半径 $n$ 的格点球至多有
+$(2n+1)^2$ 个顶点，得到
+\[
+ a_{n+m}(\beta)
+ \leq a_n(\beta)+a_m(\beta)
+      +C\beta\sqrt{m\log(n+2)}.
+\]
+将较短的一段选作后半段，再扩大对数项，便得到
+\eqref{eq:an-near-subadditivity}。
+\end{proof}
+
+\subsection{任意长度的平衡二叉分解}
+
+\begin{proposition}[软自由能及一致有限尺度下界]
+\label{prop:an-soft-free-energy}
+对每个固定 $\beta>0$，极限
+\begin{equation}
+ F(\beta)=\lim_{n\to\infty}\frac{a_n(\beta)}n
+ \label{eq:an-F}
+\end{equation}
+存在且为有限实数。
+存在绝对常数 $C_1$，使对所有 $n\geq1$ 和 $\beta>0$，
+\begin{equation}
+ \frac{a_n(\beta)}n
+ \geq F(\beta)
+      -C_1\beta\sqrt{\frac{\log(n+2)}n}.
+ \label{eq:an-finite-size}
+\end{equation}
+此外，对每个固定 $\beta>0$，几乎处处同时对所有 $v\in\mathbb Z^2$，
+\begin{equation}
+ \lim_{n\to\infty}\frac{f_n^\beta(v)}n=F(\beta).
+ \label{eq:an-fixed-beta}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+首先有初等界
+\begin{equation}
+ -\beta n\leq a_n(\beta)
+ \leq\log4+(n-1)\log3,
+ \qquad n\geq1.
+ \label{eq:an-linear-bounds}
+\end{equation}
+下界只需保留一条确定的格子自避行走，上界来自
+$|\mathcal S_n(v)|\leq4\cdot3^{n-1}$。
+
+固定整数 $k\geq1$。我们证明，对每个整数 $q\geq1$，
+\begin{equation}
+ a_{qk}(\beta)
+ \leq q a_k(\beta)
+       +C_1 qk\beta\sqrt{\frac{\log(k+2)}k}.
+ \label{eq:an-balanced-blocks}
+\end{equation}
+这一步要覆盖所有 $q$，而不只覆盖 $2$ 的幂。
+将 $q$ 个长度为 $k$ 的块递归地分成
+$\lfloor q/2\rfloor$ 个块与 $\lceil q/2\rceil$ 个块，直到每个叶子只含一个块。
+在每个内部节点使用引理 \ref{lem:an-near-subadditivity}。
+
+当 $q\geq2$ 时，令 $J=\lfloor\log_2 q\rfloor$。
+深度 $h$ 至多有 $2^h$ 个节点，每个节点含有至多
+$\lceil q/2^h\rceil\leq2q/2^h$ 个叶子；所有内部节点的深度均不超过 $J$。
+因此该层一个内部节点贡献的误差至多为
+\[
+ C_0\beta
+ \sqrt{\frac{qk}{2^h}\log\left(\frac{2qk}{2^h}+2\right)}.
+\]
+将所有层的误差相加并除以 $qk$，得到上界
+\begin{equation}
+ \frac{C\beta}{\sqrt{qk}}
+ \sum_{h=0}^{J}2^{h/2}
+     \sqrt{\log\left(\frac{2qk}{2^h}+2\right)}.
+ \label{eq:an-tree-depth-sum}
+\end{equation}
+令 $j=J-h$。由 $1\leq q/2^J<2$，\eqref{eq:an-tree-depth-sum} 不超过
+\begin{align}
+ \frac{C\beta}{\sqrt k}
+ \sum_{j=0}^{J}2^{-j/2}\sqrt{\log(4\cdot2^j k+2)}
+ &\leq\frac{C\beta}{\sqrt k}
+       \sum_{j=0}^{\infty}2^{-j/2}\sqrt{\log(6k)+j\log2}
+       \notag\\
+ &\leq C_1\beta\sqrt{\frac{\log(k+2)}k}.
+ \label{eq:an-tree-error}
+\end{align}
+最后一步使用了
+$\sum_{j\geq0}2^{-j/2}<\infty$ 与
+$\sum_{j\geq0}2^{-j/2}\sqrt j<\infty$。
+这证明了 \eqref{eq:an-balanced-blocks}；$q=1$ 时该式直接成立。
+所有常数均与 $q,k,\beta$ 无关。
+
+现在令任意大整数 $N=qk+r$，其中 $0\leq r<k$。
+若 $r=0$，直接使用 \eqref{eq:an-balanced-blocks}；若 $r>0$，再使用一次
+\eqref{eq:an-near-subadditivity}。
+除以 $N$ 后，块项为
+\[
+ \frac{qk}{N}
+ \left(\frac{a_k(\beta)}k
+       +C_1\beta\sqrt{\frac{\log(k+2)}k}\right).
+\]
+固定 $\beta,k$ 时，$qk/N\to1$；不论 $a_k(\beta)$ 的符号如何，这一项都趋于括号中的量。
+余数项对 $0\leq r<k$ 一致满足
+\[
+ |a_r(\beta)|\leq\beta k+\log4+k\log3,
+\]
+附加误差至多为 $C\beta\sqrt{k\log(N+2)}$，两者除以 $N$ 后均趋于零。
+故对每个固定 $k\geq1$，
+\begin{equation}
+ \limsup_{N\to\infty}\frac{a_N(\beta)}N
+ \leq\frac{a_k(\beta)}k
+      +C_1\beta\sqrt{\frac{\log(k+2)}k}.
+ \label{eq:an-F-upper}
+\end{equation}
+沿着实现 $a_k(\beta)/k$ 的下极限的序列令 $k\to\infty$。
+由 \eqref{eq:an-linear-bounds}，该下极限是有限的，而误差趋于零。
+于是上极限不大于下极限，证明了 \eqref{eq:an-F}。
+将 \eqref{eq:an-F-upper} 对任意固定 $k$ 改写，便得到
+\eqref{eq:an-finite-size}。
+
+这里先对每个固定的 $\beta$ 证明了一个对所有 $n$ 成立的定量不等式；
+其常数 $C_1$ 对 $\beta$ 一致。
+因此随后可以将 \eqref{eq:an-finite-size} 代入随 $n$ 变化的参数 $\beta_n$，没有交换尚未证明一致的两个极限。
+
+最后，在 \eqref{eq:an-concentration} 中取 $t=\varepsilon n$。
+对固定 $\beta$，所得概率关于 $n$ 可求和。
+Borel--Cantelli 引理以及对有理数 $\varepsilon>0$、格点 $v$ 的可数交，证明
+\eqref{eq:an-fixed-beta}。
+\end{proof}
+
+\subsection{缓慢冷却的全序列极限}
+
+$F(\beta)$ 随 $\beta$ 单调不增。
+它也非负：在正概率事件 $\{0\in I\}$ 上，每个长度都存在从 $0$ 出发的开放自避行走，
+故 $Z_n^\beta(0)\geq1$。
+结合 \eqref{eq:an-fixed-beta} 及 $F(\beta)$ 的确定性，得到 $F(\beta)\geq0$。
+定义确定常数
+\begin{equation}
+ F_\infty=\inf_{\beta>0}F(\beta)
+         =\inf_{j\in\mathbb N,\,j\geq1}F(j)\geq0.
+ \label{eq:an-zero-temperature}
+\end{equation}
+它是有限的，因为 \eqref{eq:an-linear-bounds} 给出 $F(\beta)\leq\log3$。
+以下记
+\begin{equation}
+ L_n=\log(n+e),\qquad \beta_n=L_n^7.
+ \label{eq:an-cooling-schedule}
+\end{equation}
+
+\begin{lemma}[冷却对角线]
+\label{lem:an-cooling-diagonal}
+几乎处处同时对所有 $v\in\mathbb Z^2$，有全序列极限
+\begin{equation}
+ \lim_{n\to\infty}\frac{f_n^{\beta_n}(v)}n=F_\infty.
+ \label{eq:an-cooling-limit}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由 \eqref{eq:an-finite-size}，
+\[
+ \frac{a_n(\beta_n)}n
+ \geq F(\beta_n)
+      -C_1 L_n^7\sqrt{\frac{\log(n+2)}n}
+ \geq F_\infty-o(1).
+\]
+另一方面，对每个固定正整数 $j$，最终有 $\beta_n\geq j$，因而
+$a_n(\beta_n)\leq a_n(j)$。
+先令 $n\to\infty$，再对 $j$ 取下确界，便得
+\begin{equation}
+ \lim_{n\to\infty}\frac{a_n(\beta_n)}n=F_\infty.
+ \label{eq:an-cooling-mean}
+\end{equation}
+再次使用 \eqref{eq:an-concentration}，对任意固定 $\varepsilon>0$，
+\begin{equation}
+ \mathbb P_p\left(
+   |f_n^{\beta_n}(v)-a_n(\beta_n)|>\varepsilon n\right)
+ \leq8\exp\left\{-\frac{\varepsilon^2n}{32L_n^{14}}\right\}.
+ \label{eq:an-cooling-tail}
+\end{equation}
+右侧关于 $n$ 可求和。
+Borel--Cantelli 引理及对 $v$、有理数 $\varepsilon>0$ 的可数交给出
+\eqref{eq:an-cooling-limit}。
+固定温度的收敛本身不足以推出这个对角线结论；这里实际使用了
+\eqref{eq:an-finite-size} 对 $\beta$ 一致的有限尺度误差。
+\end{proof}
+
+\section{从稀疏缺陷修复到每个长度的硬约束极限}
+\label{sec:hard-transfer}
+
+现在使用几何修复定理 \ref{thm:repair}。
+我们只需它给出的如下形式：在概率一的事件上，对每个 $v\in I$，存在有限常数
+$C=C(\omega,v)\geq1$ 和阈值，使对所有充分大的原始长度 $n$ 及每个缺陷数 $k$，
+从 $v$ 出发、恰有 $k$ 条闭边的格子自避行走可以映到同一根 $v$ 的开放自避行走，
+输出长度 $m$ 满足
+\begin{equation}
+ |m-n|\leq CkL_n^4,
+ \label{eq:an-repair-length}
+\end{equation}
+而每个固定输出的原像数至多为
+\begin{equation}
+ \exp(CkL_n^4).
+ \label{eq:an-repair-fiber}
+\end{equation}
+$k=0$ 时采用恒等映射。
+这里把几何定理中的 $\log^4(n+2)$ 换成较大的 $L_n^4$，并不减弱估计的有效性。
+实际上下面只用到 $k\leq\lfloor n/L_n^6\rfloor$ 的修复结论。
+
+\subsection{低缺陷部分与高缺陷尾部}
+
+固定一个同时满足几何修复与引理 \ref{lem:an-cooling-diagonal} 的环境，并固定 $v\in I$。
+记 $N_{n,k}(v)$ 为从 $v$ 出发、恰有 $k$ 条闭边的 $n$ 步格子自避行走数。
+于是
+\begin{equation}
+ Z_n^{\beta_n}(v)
+ =\sum_{k=0}^{n}e^{-\beta_n k}N_{n,k}(v).
+ \label{eq:an-defect-expansion}
+\end{equation}
+令
+\begin{equation}
+ K_n=\left\lfloor\frac{n}{L_n^6}\right\rfloor,
+ \qquad
+ s_n=\left\lceil C K_n L_n^4\right\rceil.
+ \label{eq:an-cutoff-window}
+\end{equation}
+则
+\begin{equation}
+ 0\leq s_n\leq\frac{Cn}{L_n^2}+1=o(n).
+ \label{eq:an-window-size}
+\end{equation}
+对充分大的 $n$，窗口 $[n-s_n,n+s_n]$ 的下端为正。
+由同根修复及原像界，所有 $0\leq k\leq K_n$ 均满足
+\begin{equation}
+ N_{n,k}(v)
+ \leq e^{CkL_n^4}
+       \sum_{|m-n|\leq s_n}\sigma_m(v).
+ \label{eq:an-low-defect-count}
+\end{equation}
+由于 $\beta_n-CL_n^4=L_n^4(L_n^3-C)$ 最终大于 $\log2$，几何级数给出
+\begin{equation}
+ \sum_{k=0}^{K_n}e^{-\beta_n k}N_{n,k}(v)
+ \leq 2\sum_{|m-n|\leq s_n}\sigma_m(v).
+ \label{eq:an-low-defect-part}
+\end{equation}
+
+对剩余项使用全部格子自避行走数的上界即可。
+注意取整方向给出严格不等式 $K_n+1>n/L_n^6$，故
+\begin{align}
+ \sum_{k>K_n}e^{-\beta_n k}N_{n,k}(v)
+ &\leq 4\cdot3^{n-1}e^{ -\beta_n(K_n+1)}
+       \notag\\
+ &\leq \frac43\exp\{n\log3-nL_n\}
+ \leq e^{-2n}
+ \label{eq:an-high-defect-part}
+\end{align}
+对充分大的 $n$ 成立。
+
+因为 $v$ 位于无限的局部有限开放簇中，$\sigma_n(v)\geq1$ 对每个 $n$ 都成立，
+从而 $Z_n^{\beta_n}(v)\geq1$。
+结合 \eqref{eq:an-low-defect-part} 与 \eqref{eq:an-high-defect-part}，得到
+\begin{equation}
+ \sum_{|m-n|\leq s_n}\sigma_m(v)
+ \geq\frac14 Z_n^{\beta_n}(v)
+ \label{eq:an-window-lower}
+\end{equation}
+对所有充分大的 $n$ 成立。
+这个论证在 $F_\infty=0$ 时仍然有效。
+由于窗口中至多有 $2s_n+1=O(n)$ 个整数，引理 \ref{lem:an-cooling-diagonal} 和
+\eqref{eq:an-window-lower} 表明：对每个充分大的 $n$，可以选取
+$m_n\in[n-s_n,n+s_n]$，使
+\begin{equation}
+ \log\sigma_{m_n}(v)
+ \geq f_n^{\beta_n}(v)-\log4-\log(2s_n+1)
+ =F_\infty n-o(n).
+ \label{eq:an-window-coefficient}
+\end{equation}
+至此得到的是每个短窗口内存在一个大系数，尚须将其转成每个指定长度的下界。
+
+\subsection{后移窗口与前缀计数}
+
+给定目标长度 $N$，取窗口中心
+\begin{equation}
+ n(N)=N+\left\lceil\frac{N}{\log(N+e)}\right\rceil.
+ \label{eq:an-shifted-center}
+\end{equation}
+则 $n(N)/N\to1$，且由 \eqref{eq:an-window-size}，
+\[
+ s_{n(N)}=O\left(\frac{N}{\log^2N}\right)
+ =o\left(\frac{N}{\log N}\right).
+\]
+对这个固定环境和根，常数 $C$ 有限，故最终有
+$n(N)-s_{n(N)}\geq N$。
+由 \eqref{eq:an-window-coefficient} 选到的长度 $m=m_{n(N)}$ 因此满足
+\begin{equation}
+ m\geq N,\qquad m-N=o(N),\qquad
+ \log\sigma_m(v)\geq F_\infty n(N)-o(n(N)).
+ \label{eq:an-after-shift}
+\end{equation}
+
+每条 $m$ 步开放自避行走都有唯一的 $N$ 步前缀。
+固定一个 $N$ 步前缀后，之后每一步至多有三个选择，所以
+\begin{equation}
+ \sigma_m(v)\leq3^{m-N}\sigma_N(v),\qquad m\geq N\geq1.
+ \label{eq:an-prefix-bound}
+\end{equation}
+将 \eqref{eq:an-after-shift} 代入，得到真正的全序列下界
+\begin{equation}
+ \liminf_{N\to\infty}\frac1N\log\sigma_N(v)
+ \geq F_\infty.
+ \label{eq:an-hard-liminf}
+\end{equation}
+这里的 $m-N=o(N)$ 只造成 $o(N)$ 的对数损失；后移窗口确保使用的是长行走的前缀，
+并未假设任意短行走可以继续延长。
+
+另一方面，$\sigma_N(v)\leq Z_N^{\beta_N}(v)$ 对每个 $N$ 都成立。
+直接由冷却极限 \eqref{eq:an-cooling-limit} 得
+\begin{equation}
+ \limsup_{N\to\infty}\frac1N\log\sigma_N(v)
+ \leq F_\infty.
+ \label{eq:an-hard-limsup}
+\end{equation}
+结合 \eqref{eq:an-hard-liminf} 与 \eqref{eq:an-hard-limsup}，即得
+\begin{equation}
+ \lim_{N\to\infty}\frac1N\log\sigma_N(v)=F_\infty,
+ \qquad
+ \lim_{N\to\infty}\sigma_N(v)^{1/N}=e^{F_\infty}.
+ \label{eq:an-hard-limit}
+\end{equation}
+
+\subsection{同时性与已知常数的识别}
+
+软模型的概率一事件可以对可数集合 $\mathbb Z^2$ 中的所有根同时选取。
+若几何修复定理先按每个固定根表述，则再对所有 $v\in\mathbb Z^2$ 取下列概率一事件的交：
+\[
+ \{v\notin I\}
+ \;\cup\;
+ \{\text{根 }v\text{ 的修复估计最终对所有长度成立}\}.
+\]
+因此在一个概率一事件上，\eqref{eq:an-hard-limit} 对每个 $v\in I$ 同时成立。
+每个根可以有各自的有限常数和起始阈值，但极限 $F_\infty$ 来自未条件化的平移不变软模型，
+是只依赖于 $p$ 的确定常数。
+这证明了定理 \ref{thm:main} 所要求的同簇起点无关性和普通极限存在性。
+
+最后，Lacoin 已证明以 $\limsup$ 定义的 quenched 增长率等于同一个确定常数
+$\mu(p)$，见 \cite[Proposition 1.1]{Lacoin}。
+故此处得到的 $e^{F_\infty}$ 正是那个已知的 $\mu(p)$。
+该已知结果只用于常数名称的识别，未作为本节下极限证明的输入；
+核心新增结论是 \eqref{eq:an-hard-liminf} 在每个充分大的长度成立。
+本论证也没有把这个常数识别为 $p\mu(\mathbb Z^2)$。
